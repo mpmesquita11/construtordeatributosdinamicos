@@ -1,0 +1,171 @@
+:root {
+  --gap: 10px;
+  --radius: 12px;
+  --brand: #0f172a;
+  --brand-contrast: none;
+  --ink: #111;
+  --muted: #777;
+  --line: #eaeaea;
+  --surface: #fff;
+  --surface-soft: #DCDCDC;
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+  --tabs-height: 44px;
+  --bar-height: 40px;
+  --apply-height: 44px;
+
+  --compact-gap: 4px;
+  --col-check-w: 30px;
+  --col-attr-w: 140px;
+  --col-desc-w: 220px;
+  --col-valor-w: 160px;
+
+  --desc-min-height-px: 60px;
+  --valor-min-height-px: 60px;
+
+  --checkbox-accent: #d3d3d3;
+
+  --list-top: 240px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Scrollbar preta */
+:root { scrollbar-color: #000 transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 2px; height: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #000; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #000; }
+
+/* Header */
+.header {
+  display: flex; align-items: center; gap: 8px;
+  height: var(--header-height);
+  padding: none; background: none;
+  /box-shadow: var(--shadow); border-radius: 10px;/
+  position: sticky;
+  top: 0;
+  z-index: 40; /* acima da toolbar */
+  --header-height: 5rem;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; height: 100%; }
+.logo-wrap img{
+  margin-right: 10px;
+  margin-left: 20px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.header h1 { flex: 1; text-align: center; font-size: 18px; margin: 0; }
+
+/* Tabs Principais */
+.tabs { display:flex; gap:10px; margin:4px 0 2px; background:#fff; padding:0; position: sticky; top: calc(var(--header-height) + 4px); z-index: 35; }
+.tab{
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 18px; border-radius:8px; border:1px solid #ccc;
+  background:#f5f5f5; color:#111; cursor:pointer; font-weight:700; font-size:14px; line-height:1;
+  box-shadow:var(--shadow);
+  transition: transform .05s ease, background .2s ease, border-color .2s ease, filter .2s ease, color .2s ease;
+}
+.tab:hover{ background:#eee; border-color:#bbb; filter:saturate(1.1); }
+.tab:active{ transform:translateY(1px); background:#000; border-color:#000; color:#fff; }
+.tab.active, .tab[aria-selected="true"]{ background:#000; color:#fff; border-color:#000; }
+
+/* Bar */
+.bar{
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:var(--compact-gap); 
+  align-items:center;
+  margin:2px 0; 
+  padding:4px 0; 
+  background:#fff;
+  position: sticky;
+  top: calc(var(--header-height) + var(--tabs-height) + 2px);
+  z-index: 34;
+}
+.bar input[type="search"]:focus{ border-color:#bbb; box-shadow:0 0 0 4px rgba(0,0,0,.05); }
+
+/* Apply / toolbar única */
+.apply { position: relative; z-index: 33; }
+
+/* Botões */
+input[type="checkbox"] { accent-color: var(--checkbox-accent); }
+.btn{
+  --btn-bg:#f5f5f5; --btn-fg:#111; --btn-brd:#e5e5e5;
+  --btn-bg-h:#eee; --btn-brd-h:#dcdcdc; --btn-bg-a:#e9e9e9;
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 12px; border-radius:6px; border:1px solid var(--btn-brd); background:var(--btn-bg); color:var(--btn-fg);
+  cursor:pointer; font-weight:600; font-size:12px; line-height:1;
+  box-shadow:var(--shadow);
+  transition:transform .05s ease, background .2s ease, border-color .2s ease, filter .2s ease;
+}
+.btn:hover{ background:var(--btn-bg-h); border-color:var(--btn-brd-h); filter:saturate(1.05); }
+.btn:active{ transform:translateY(1px); background:var(--btn-bg-a); }
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.btn-dark{ --btn-bg:#111; --btn-fg:#fff; --btn-brd:#111; --btn-bg-h:#000; --btn-brd-h:#000; --btn-bg-a:#111; }
+.btn-primary{ --btn-bg:#000; --btn-fg:#fff; --btn-brd:#000; --btn-bg-h:#000; --btn-brd-h:#000; --btn-bg-a:#111; }
+.btn-ghost{ background:transparent; border-color:#ddd; }
+.right { margin-left:auto; display:flex; gap:var(--compact-gap); }
+
+/* Lista rolável */
+.list-wrap{
+  position:fixed;
+  top:var(--list-top); left:12px; right:12px; bottom:12px;
+  overflow:auto; padding-bottom:8px; background:transparent;
+  z-index: 10;
+}
+
+/* Tabela */
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td { border-bottom: 1px solid #eee; padding: 8px; vertical-align: top; font-size: 12px; }
+#grid thead th{
+  position: sticky;
+  top: 0;              /* fixa no topo da área rolável, logo abaixo da toolbar */
+  background:#fff;
+  z-index: 30;         /* abaixo da toolbar (40), acima das linhas */
+  text-align:left; letter-spacing:.04em; color:#555;
+}
+
+/* Larguras */
+.col-check{ width: var(--col-check-w); }
+.col-attr { width: var(--col-attr-w); }
+.col-desc { width: 155px; }
+.col-valor{ width: 155px; }
+
+td code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+/* Textareas */
+textarea {
+  width: 150px; min-height: 80px;
+  padding: 10px 12px; font-size: 13px;
+  border-radius: 5px; border: 1px solid #ddd; outline: none;
+  transition: border .2s ease, box-shadow .2s ease, height .1s linear;
+  overflow: hidden; resize: none;
+}
+textarea:focus { border-color: #bbb; box-shadow: 0 0 0 4px rgba(0,0,0,.05); }
+.ta-desc  { min-height: var(--desc-min-height-px); }
+.ta-valor { min-height: var(--valor-min-height-px); }
+
+.muted { color: #777; font-size: 12px; }
+.meta  { font-size: 12px; color: #555; }
+.form  { display: none; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--surface-soft); }
+.form .row { display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.hint-red { color: #c20; font-size: 12px; margin-top: 4px; }
+.needs-fill { border-color: #c20; }
+
+/* Scrollbar da lista */
+.list-wrap{ scrollbar-width:thin; scrollbar-color:#000 transparent; }
+.list-wrap::-webkit-scrollbar{ width:2px; height:2px; }
+.list-wrap::-webkit-scrollbar-track{ background:transparent; }
+.list-wrap::-webkit-scrollbar-thumb{ background:#000; border-radius:4px; }
+.list-wrap::-webkit-scrollbar-thumb:hover{ background:#000; }

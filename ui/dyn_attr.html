@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atributos Dinâmicos — Descrições</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-wrap">
+        <img id="companyLogo" src="logo.png" alt="Logo da empresa" />
+      </div>
+      <h1>Construtor de Atributos Dinâmicos</h1>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" data-tab="cadastrados" onclick="setTab('cadastrados')">Cadastrados</button>
+      <button class="tab" data-tab="selecionado" onclick="setTab('selecionado')">Selecionado</button>
+      <button class="tab" data-tab="novos" onclick="setTab('novos')">Novos</button>
+    </div>
+
+    <!-- BAR: só o filtro (Refresh/Export/Salvar ficam na toolbar por aba) -->
+    <div class="bar">
+      <input id="q" type="search" placeholder="Filtrar por nome do atributo… (regex ok)" oninput="applyFilter()" />
+    </div>
+
+    <!-- Toolbar (injetada via JS; some em "Novos") -->
+    <div class="apply"></div>
+
+<!-- NOVOS -->
+<div id="novosForm" class="form">
+  <div class="row">
+    <label>Nome do Atributo:</label>
+    <input type="text" id="newName" placeholder="ex.: c_mn_altura" />
+  </div>
+
+  <div class="row">
+    <label>Descrição (função):</label>
+    <textarea id="newDesc" class="ta-desc" placeholder="Explique o que o atributo faz"></textarea>
+  </div>
+
+  <div class="row">
+    <label>Conteúdo:</label>
+    <input type="text" id="newContent" placeholder="ex.: altura*2 ou =parent!a_dm" />
+  </div>
+
+  <div class="row">
+    <label></label>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <label><input type="checkbox" id="chkAllComponents"> Inserir em todo componente</label>
+      <label><input type="checkbox" id="chkLayerSelected"> Inserir na camada selecionada</label>
+      <label><input type="checkbox" id="chkSaveServer"> Salvar o atributo no servidor?</label>
+    </div>
+  </div>
+
+  <div class="row">
+    <label></label>
+    <div>
+      <button class="btn btn-primary" onclick="doApplyNew()">Inserir Atributo</button>
+    </div>
+  </div>
+</div>
+
+    <!-- LISTA -->
+    <div id="listWrap" class="list-wrap">
+      <table id="grid">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="ckAll" onclick="toggleAll(this)"></th>
+            <th class="col-attr">Atributo</th>
+            <th class="col-desc">Descrição (função)</th>
+            <th class="col-valor">Valor</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      (function initLogo(){
+        const el = document.getElementById('companyLogo');
+        if (!el) return;
+        const candidates = [
+          './ui-icons/logo_gabster.png','./ui-icons/logo_gabster.jpg',
+          '../ui-icons/logo_gabster.png','../ui-icons/logo_gabster.jpg',
+          './logo_gabster.png','./logo_gabster.jpg'
+        ];
+        let i = 0;
+        const tryNext = () => {
+          if (i >= candidates.length) { el.remove(); return; }
+          el.onerror = () => { i += 1; tryNext(); };
+          el.onload  = () => { el.onerror = null; };
+          el.src = candidates[i];
+        };
+        tryNext();
+      })();
+
+      /* stubs — reais no dyn_attr.js */
+      function applyFilter(){} function refreshServer(){} function exportCSV(){}
+      function saveServer(){} function doApplyNew(){} function toggleAll(){}
+    </script>
+
+    <script src="dyn_attr.js"></script>
+  </body>
+</html>

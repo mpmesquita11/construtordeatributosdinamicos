@@ -12,3 +12,4 @@ module Gabster
     BOOT_DONE = true unless defined?(BOOT_DONE)
   end
 end
+#edição 1
